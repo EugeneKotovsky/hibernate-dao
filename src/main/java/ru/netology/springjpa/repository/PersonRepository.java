@@ -1,6 +1,8 @@
 package ru.netology.springjpa.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import ru.netology.springjpa.model.Person;
 import ru.netology.springjpa.model.PersonId;
 
@@ -9,9 +11,11 @@ import java.util.Optional;
 
 public interface PersonRepository extends JpaRepository<Person, PersonId> {
 
-    List<Person> findByCityOfLiving(String city);
+    @Query("SELECT p FROM Person p WHERE p.cityOfLiving = :city")
+    List<Person> findByCityOfLiving(@Param("city") String city);
 
-    List<Person> findByAgeLessThanOrderByAgeAsc(int age);
+    @Query("SELECT p FROM Person p WHERE p.age < :age ORDER BY p.age ASC")
+    List<Person> findByAgeLessThanOrderByAgeAsc(@Param("age") int age);
 
     Optional<Person> findByNameAndSurname(String name, String surname);
 }
