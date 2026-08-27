@@ -1,28 +1,17 @@
 package ru.netology.springjpa.repository;
 
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
-import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.data.jpa.repository.JpaRepository;
 import ru.netology.springjpa.model.Person;
+import ru.netology.springjpa.model.PersonId;
 
 import java.util.List;
+import java.util.Optional;
 
-@Repository
-public class PersonRepository {
+public interface PersonRepository extends JpaRepository<Person, PersonId> {
 
-    @PersistenceContext
-    private EntityManager entityManager;
+    List<Person> findByCityOfLiving(String city);
 
-    @Transactional(readOnly = true)
-    public List<Person> getPersonsByCity(String city) {
-        return entityManager.createQuery(
-                        "SELECT p FROM Person p "
-                                + "WHERE LOWER(p.cityOfLiving) = LOWER(:city) "
-                                + "ORDER BY p.name, p.surname, p.age",
-                        Person.class
-                )
-                .setParameter("city", city)
-                .getResultList();
-    }
+    List<Person> findByAgeLessThanOrderByAgeAsc(int age);
+
+    Optional<Person> findByNameAndSurname(String name, String surname);
 }
