@@ -17,5 +17,12 @@ public interface PersonRepository extends JpaRepository<Person, PersonId> {
     @Query(value = "SELECT * FROM persons WHERE age < :age ORDER BY age ASC", nativeQuery = true)
     List<Person> findByAgeLessThanOrderByAgeAsc(@Param("age") int age);
 
-    Optional<Person> findByNameAndSurname(String name, String surname);
+    @Query(
+            value = "SELECT * FROM persons WHERE name = :name AND surname = :surname",
+            nativeQuery = true
+    )
+    Optional<Person> findByNameAndSurname(
+            @Param("name") String name,
+            @Param("surname") String surname
+    );
 }
