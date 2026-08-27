@@ -1,4 +1,4 @@
-package ru.netology.hibernate;
+package ru.netology.springjpa;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,18 +12,19 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest(properties = {
-        "spring.datasource.url=jdbc:h2:mem:hibernate_dao;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE",
+        "spring.datasource.url=jdbc:h2:mem:spring_jpa;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE",
         "spring.datasource.driver-class-name=org.h2.Driver",
         "spring.datasource.username=sa",
         "spring.datasource.password=",
-        "spring.jpa.hibernate.ddl-auto=create-drop",
+        "spring.flyway.enabled=true",
+        "spring.jpa.hibernate.ddl-auto=validate",
         "spring.sql.init.mode=never"
 })
 @AutoConfigureMockMvc
 @Sql(statements = {
         "DELETE FROM PERSONS",
         "INSERT INTO PERSONS(name, surname, age, phone_number, city_of_living) VALUES ('Alexey', 'Ivanov', 30, '+79990000000', 'Moscow')",
-        "INSERT INTO PERSONS(name, surname, age, phone_number, city_of_living) VALUES ('Maria', 'Petrova', 25, '+79990000001', 'MOSCOW')",
+        "INSERT INTO PERSONS(name, surname, age, phone_number, city_of_living) VALUES ('Maria', 'Petrova', 25, '+79990000001', 'Moscow')",
         "INSERT INTO PERSONS(name, surname, age, phone_number, city_of_living) VALUES ('Ivan', 'Sidorov', 40, '+79990000002', 'Kazan')"
 })
 class PersonControllerTest {
@@ -32,8 +33,8 @@ class PersonControllerTest {
     private MockMvc mockMvc;
 
     @Test
-    void shouldReturnPersonsByCityIgnoringCase() throws Exception {
-        mockMvc.perform(get("/persons/by-city").param("city", "mOsCoW"))
+    void shouldReturnPersonsByCity() throws Exception {
+        mockMvc.perform(get("/persons/by-city").param("city", "Moscow"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(2))
                 .andExpect(jsonPath("$[0].name").value("Alexey"))

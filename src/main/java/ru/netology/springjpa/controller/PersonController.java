@@ -1,11 +1,11 @@
-package ru.netology.hibernate.controller;
+package ru.netology.springjpa.controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import ru.netology.hibernate.model.Person;
-import ru.netology.hibernate.repository.PersonRepository;
+import ru.netology.springjpa.model.Person;
+import ru.netology.springjpa.repository.PersonRepository;
 
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package ru.netology.hibernate.model;
+package ru.netology.springjpa.model;
 
 import java.io.Serializable;
 import java.util.Objects;

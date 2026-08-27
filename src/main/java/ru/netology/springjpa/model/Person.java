@@ -1,4 +1,4 @@
-package ru.netology.hibernate.model;
+package ru.netology.springjpa.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

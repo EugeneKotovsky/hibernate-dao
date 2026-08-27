@@ -1,10 +1,10 @@
-package ru.netology.hibernate.repository;
+package ru.netology.springjpa.repository;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-import ru.netology.hibernate.model.Person;
+import ru.netology.springjpa.model.Person;
 
 import java.util.List;
 

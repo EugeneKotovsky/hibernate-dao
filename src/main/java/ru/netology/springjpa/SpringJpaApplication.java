@@ -1,13 +1,13 @@
-package ru.netology.hibernate;
+package ru.netology.springjpa;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class HibernateApplication {
+public class SpringJpaApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(HibernateApplication.class, args);
+        SpringApplication.run(SpringJpaApplication.class, args);
     }
 }
 
